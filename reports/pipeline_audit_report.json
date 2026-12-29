@@ -1,0 +1,175 @@
+{
+  "overall_status": "PASS",
+  "counts": {
+    "pass": 22,
+    "warn": 0,
+    "fail": 0
+  },
+  "dataset_shapes": {
+    "steam_clean": [
+      112544,
+      57
+    ],
+    "reg_active": [
+      19280,
+      57
+    ],
+    "cls_10": [
+      55809,
+      57
+    ],
+    "cls_50": [
+      30203,
+      57
+    ],
+    "exitosos": [
+      10403,
+      64
+    ]
+  },
+  "top_genre_columns": [
+    "g_Indie",
+    "g_Casual",
+    "g_Action",
+    "g_Adventure",
+    "g_Simulation",
+    "g_Strategy",
+    "g_RPG",
+    "g_Free To Play",
+    "g_Early Access",
+    "g_Sports"
+  ],
+  "cleaning_report": {
+    "rows_raw": 122611,
+    "rows_dropped_corrupt": 0,
+    "duplicate_appids_removed": 0,
+    "anomalies_detected": {
+      "release_year_out_of_range": 0,
+      "price_zero_with_discount": 39
+    },
+    "rows_dropped_non_games": 8871,
+    "rows_dropped_pure_software": 1196,
+    "extreme_prices_over_200": 4,
+    "price_p99": 29.99,
+    "price_max": 999.98,
+    "rows_clean": 112544,
+    "retention_pct": 91.79,
+    "pct_peak_ccu_zero": 82.87,
+    "pct_windows_true": 99.97,
+    "pct_missing_developers": 0.23,
+    "year_min": 1997,
+    "year_max": 2026
+  },
+  "checks": [
+    {
+      "check": "unique_appid",
+      "status": "PASS",
+      "details": "Duplicados restantes en AppID: 0"
+    },
+    {
+      "check": "chronological_sort",
+      "status": "PASS",
+      "details": "Rango de fechas: 1997-06-30 -> 2026-01-05"
+    },
+    {
+      "check": "missing_dev_history_is_nan",
+      "status": "PASS",
+      "details": "El historial dev_* es estrictamente NaN cuando Developers falta."
+    },
+    {
+      "check": "no_negative_key_metrics",
+      "status": "PASS",
+      "details": "Sin valores negativos en Price, Peak CCU ni conteos de reseñas."
+    },
+    {
+      "check": "no_pure_software_items",
+      "status": "PASS",
+      "details": "Ítems de software puro restantes en el catálogo comercial: 0"
+    },
+    {
+      "check": "consistent_free_vs_discount",
+      "status": "PASS",
+      "details": "Juegos de pago (no F2P) marcados erróneamente como es_gratis con Discount>0: 0"
+    },
+    {
+      "check": "release_year_range",
+      "status": "PASS",
+      "details": "Años fuera de [1995, 2026]: 0 (min=1997, max=2026)"
+    },
+    {
+      "check": "extreme_price_visibility",
+      "status": "PASS",
+      "details": "Precios > $200 USD: 4 (p99=$29.99, max=$999.98); recortados solo en fit() por QuantileClipper."
+    },
+    {
+      "check": "zero_leakage_features_snapshot_True",
+      "status": "PASS",
+      "details": "28 features válidas; intersección con LEAKAGE_COLUMNS=[]"
+    },
+    {
+      "check": "zero_leakage_features_snapshot_False",
+      "status": "PASS",
+      "details": "26 features válidas; intersección con LEAKAGE_COLUMNS=[]"
+    },
+    {
+      "check": "ablation_excludes_snapshot_features",
+      "status": "PASS",
+      "details": "Modo ablación excluye Discount y DLC count correctamente (presentes=[])."
+    },
+    {
+      "check": "temporal_split_regression",
+      "status": "PASS",
+      "details": "Corte regresión Año >= 2024: train=13,991 (<2024), test=5,289 (>=2024)"
+    },
+    {
+      "check": "preprocessor_reg_linear_full",
+      "status": "PASS",
+      "details": "shape_train=(13991, 30), shape_test=(5289, 30), has_nan=False, has_inf=False"
+    },
+    {
+      "check": "preprocessor_reg_linear_ablation",
+      "status": "PASS",
+      "details": "shape_train=(13991, 28), shape_test=(5289, 28), has_nan=False, has_inf=False"
+    },
+    {
+      "check": "preprocessor_reg_rf_full",
+      "status": "PASS",
+      "details": "shape_train=(13991, 30), shape_test=(5289, 30), has_nan=False, has_inf=False"
+    },
+    {
+      "check": "preprocessor_reg_rf_ablation",
+      "status": "PASS",
+      "details": "shape_train=(13991, 28), shape_test=(5289, 28), has_nan=False, has_inf=False"
+    },
+    {
+      "check": "preprocessor_reg_tree_full",
+      "status": "PASS",
+      "details": "shape_train=(13991, 28), shape_test=(5289, 28), has_nan=True, has_inf=False"
+    },
+    {
+      "check": "preprocessor_reg_tree_ablation",
+      "status": "PASS",
+      "details": "shape_train=(13991, 26), shape_test=(5289, 26), has_nan=True, has_inf=False"
+    },
+    {
+      "check": "group_cv_zero_developer_overlap",
+      "status": "PASS",
+      "details": "StratifiedGroupKFold (5 folds, n=55,809): solapamiento de desarrolladores train/val = 0"
+    },
+    {
+      "check": "classification_target_complete",
+      "status": "PASS",
+      "details": "cls_10=55,809, cls_50=30,203; clases válidas en 100% de filas."
+    },
+    {
+      "check": "clustering_preprocessor_pca_False",
+      "status": "PASS",
+      "details": "df_exitosos shape=(10403, 8), nan=False, inf=False"
+    },
+    {
+      "check": "clustering_preprocessor_pca_True",
+      "status": "PASS",
+      "details": "df_exitosos shape=(10403, 6), nan=False, inf=False"
+    }
+  ]
+}

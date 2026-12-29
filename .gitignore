@@ -1,0 +1,23 @@
+# Datos crudos y procesados pesados (superan límites de GitHub)
+games.csv
+data/processed/*.parquet
+data/processed/csv/
+
+# Entornos y cachés de Python / Jupyter / pytest
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Skills locales del asistente (no forman parte del código del proyecto)
+.agents/
+skills-lock.json
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

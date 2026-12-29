@@ -1,0 +1,96 @@
+DESCRIPCIÓN DE LOS DESCRIPTORES DE games.csv
+============================================
+
+NOTA IMPORTANTE SOBRE EL ENCABEZADO DEL CSV
+-------------------------------------------
+La primera fila de games.csv tiene 39 nombres de columna, mientras que las filas
+de datos tienen 40 valores. Esto ocurre porque las columnas "Discount" y
+"DLC count" quedaron pegadas sin coma como "DiscountDLC count".
+Si cargas el archivo directamente (por ejemplo con pandas), todas las columnas
+a partir de ahí quedarán recorridas una posición hacia la izquierda a menos que
+separes "DiscountDLC count" en "Discount" y "DLC count".
+
+
+1. IDENTIFICACIÓN Y LANZAMIENTO
+-------------------------------
+- AppID: Identificador numérico único del juego en Steam (ej. 2539430).
+- Name: Título del juego.
+- Release date: Fecha de lanzamiento en Steam (ej. Aug 1, 2023).
+
+
+2. JUGADORES, ALCANCE Y EDAD
+----------------------------
+- Estimated owners: Rango estimado de propietarios del juego en Steam
+  (ej. '0 - 0', '0 - 20000').
+- Peak CCU (Peak Concurrent Users): Pico máximo de jugadores conectados
+  simultáneamente (ej. 1, 8).
+- Required age: Edad mínima requerida para acceder al juego (0 si no tiene
+  restricción).
+
+
+3. PRECIO Y CONTENIDO ADICIONAL
+-------------------------------
+- Price: Precio del juego en dólares USD (0.0 si es gratuito).
+- Discount: Porcentaje de descuento activo al momento de recopilar los datos
+  (ej. 65 = 65 %).
+- DLC count: Cantidad de contenidos descargables (DLCs) publicados para ese
+  juego.
+
+
+4. DESCRIPCIÓN, IDIOMAS Y SOPORTE
+---------------------------------
+- About the game: Texto descriptivo / sinopsis oficial de la página del juego.
+- Supported languages: Lista de idiomas compatibles en interfaz/subtítulos
+  (ej. ['English', 'French', 'German', 'Russian']).
+- Full audio languages: Lista de idiomas que cuentan con doblaje/audio completo.
+- Reviews: Fragmentos de reseñas destacadas de prensa o medios incluidas en la
+  tienda.
+- Header image: URL de la imagen principal de portada del juego.
+- Website: Sitio web oficial del juego.
+- Support url: URL de soporte técnico.
+- Support email: Correo electrónico de soporte.
+
+
+5. COMPATIBILIDAD DE SISTEMAS OPERATIVOS
+----------------------------------------
+- Windows: Valor booleano (True / False) que indica compatibilidad con Windows.
+- Mac: Valor booleano (True / False) que indica compatibilidad con Mac.
+- Linux: Valor booleano (True / False) que indica compatibilidad con Linux.
+
+
+6. CALIFICACIONES, RESEÑAS Y LOGROS
+-----------------------------------
+- Metacritic score: Puntuación de la crítica en Metacritic (escala 0-100; 0 si
+  no tiene).
+- Metacritic url: Enlace a la ficha del juego en Metacritic.
+- User score: Puntuación de usuarios (en las primeras 500 filas aparece en 0).
+- Positive: Cantidad total de reseñas positivas de usuarios en Steam.
+- Negative: Cantidad total de reseñas negativas de usuarios en Steam.
+- Score rank: Rango de puntuación (vacío en la mayoría de filas inspeccionadas).
+- Achievements: Número total de logros (achievements) desbloqueables en Steam.
+- Recommendations: Cantidad de recomendaciones/reseñas contabilizadas por Steam.
+- Notes: Advertencias de contenido maduro o avisos legales del desarrollador.
+
+
+7. TIEMPO DE JUEGO (CONTABILIZADO EN MINUTOS)
+---------------------------------------------
+- Average playtime forever: Tiempo promedio total jugado por usuario desde el
+  lanzamiento.
+- Average playtime two weeks: Tiempo promedio jugado por usuario en las últimas
+  dos semanas.
+- Median playtime forever: Mediana del tiempo total jugado por usuario.
+- Median playtime two weeks: Mediana del tiempo jugado en las últimas dos
+  semanas.
+
+
+8. CLASIFICACIÓN Y MULTIMEDIA
+-----------------------------
+- Developers: Estudio(s) desarrollador(es) del juego.
+- Publishers: Empresa(s) editora(s) o distribuidora(s).
+- Categories: Características de Steam separadas por comas (ej. Single-player,
+  Steam Trading Cards, Steam Cloud, Family Sharing).
+- Genres: Géneros principales asignados (ej. Adventure, Casual).
+- Tags: Etiquetas comunitarias de Steam separadas por comas (ej. Visual Novel,
+  Anime, Cute).
+- Screenshots: URLs de las capturas de pantalla del juego, separadas por comas.
+- Movies: URLs de los tráileres o videos (vacío en las filas de ejemplo).

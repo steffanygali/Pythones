@@ -1,0 +1,70 @@
+{
+  "top_genre_columns": [
+    "g_Indie",
+    "g_Casual",
+    "g_Action",
+    "g_Adventure",
+    "g_Simulation",
+    "g_Strategy",
+    "g_RPG",
+    "g_Free To Play",
+    "g_Early Access",
+    "g_Sports"
+  ],
+  "cleaning_report": {
+    "rows_raw": 122611,
+    "rows_dropped_corrupt": 0,
+    "duplicate_appids_removed": 0,
+    "anomalies_detected": {
+      "release_year_out_of_range": 0,
+      "price_zero_with_discount": 39
+    },
+    "rows_dropped_non_games": 8871,
+    "rows_dropped_pure_software": 1196,
+    "extreme_prices_over_200": 4,
+    "price_p99": 29.99,
+    "price_max": 999.98,
+    "rows_clean": 112544,
+    "retention_pct": 91.79,
+    "pct_peak_ccu_zero": 82.87,
+    "pct_windows_true": 99.97,
+    "pct_missing_developers": 0.23,
+    "year_min": 1997,
+    "year_max": 2026
+  },
+  "dataset_shapes": {
+    "steam_clean": [
+      112544,
+      57
+    ],
+    "reg_active": [
+      19280,
+      57
+    ],
+    "cls_10": [
+      55809,
+      57
+    ],
+    "cls_50": [
+      30203,
+      57
+    ],
+    "exitosos": [
+      10403,
+      64
+    ]
+  },
+  "csv_exports": [
+    "/home/darka/Pythones/data/processed/csv/steam_clean.csv",
+    "/home/darka/Pythones/data/processed/csv/reg_active.csv",
+    "/home/darka/Pythones/data/processed/csv/cls_10.csv",
+    "/home/darka/Pythones/data/processed/csv/cls_50.csv",
+    "/home/darka/Pythones/data/processed/csv/exitosos.csv"
+  ],
+  "figures": [
+    "/home/darka/Pythones/reports/figures/01_catalogo_limpieza_y_evolucion.png",
+    "/home/darka/Pythones/reports/figures/02_regresion_peak_ccu_y_ablacion.png",
+    "/home/darka/Pythones/reports/figures/03_clasificacion_recepcion_y_clases.png",
+    "/home/darka/Pythones/reports/figures/04_clustering_juegos_exitosos.png"
+  ]
+}
